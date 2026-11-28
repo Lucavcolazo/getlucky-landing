@@ -9,82 +9,28 @@ const redes = [
 ];
 ---
 
-<footer class="footer bg-negro" data-footer>
-  <!-- Peces dorados en ASCII: símbolo de suerte. Se cargan recién cuando el footer se acerca. -->
-  <div class="footer__peces" aria-hidden="true">
-    <video
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster="/media/peces-poster.jpg"
-      data-peces
-    >
-      <source data-src="/media/peces.mp4" type="video/mp4" />
-    </video>
-  </div>
+<footer class="footer bg-negro">
+  <div class="container">
+    <div class="footer__top">
+      <Wordmark size="md" class="footer__wm" />
+      <p class="footer__firma" aria-hidden="true">if (negocio) getLucky()</p>
+    </div>
 
-  <div class="container footer__inner">
-    <div class="footer__panel">
-      <div class="footer__top">
-        <Wordmark size="md" class="footer__wm" />
-        <p class="footer__firma" aria-hidden="true">if (negocio) getLucky()</p>
-      </div>
-
-      <div class="footer__bottom">
-        <p class="footer__legal">
-          <span>© 2026 getLucky()</span>
-          <span>hecho por <a href={site.autor.url} target="_blank" rel="noopener">{site.autor.nombre}</a></span>
-        </p>
-        <ul class="footer__redes">
-          {redes.map((r) => <li><a href={r.href} target="_blank" rel="noopener">{r.label}</a></li>)}
-        </ul>
-      </div>
+    <div class="footer__bottom">
+      <p class="footer__legal">
+        <span>© 2026 getLucky()</span>
+        <span>hecho por <a href={site.autor.url} target="_blank" rel="noopener">{site.autor.nombre}</a></span>
+      </p>
+      <ul class="footer__redes">
+        {redes.map((r) => <li><a href={r.href} target="_blank" rel="noopener">{r.label}</a></li>)}
+      </ul>
     </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    min-height: clamp(26rem, 62vh, 40rem);
-    padding-bottom: clamp(1rem, 2.5vw, 2rem);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .footer__peces {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    /* funde los bordes con el negro de la página: los peces aparecen y se van sin cortes */
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-  }
-
-  .footer__peces video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* el negro del video desaparece sobre el fondo de la página */
-    mix-blend-mode: screen;
-    opacity: 0.9;
-  }
-
-  .footer__inner {
-    position: relative;
-  }
-
-  /* el contenido se acomoda sobre un vidrio esmerilado: los peces pasan por detrás */
-  .footer__panel {
-    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem) clamp(0.5rem, 1.5vw, 1rem);
-    border: 1px solid rgb(216 207 190 / 0.12);
-    border-radius: var(--r-block);
-    background: rgb(20 18 16 / 0.55);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    backdrop-filter: blur(18px) saturate(1.2);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .footer__top {
@@ -93,7 +39,7 @@ const redes = [
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem 2rem;
-    padding-bottom: 1.25rem;
+    padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--linea-oscura);
   }
 
@@ -113,8 +59,8 @@ const redes = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0 2rem;
-    padding-top: 0.5rem;
+    gap: 0.5rem 2rem;
+    padding-top: 0.75rem;
     font-size: 0.9375rem;
     color: var(--texto-sobre-negro);
   }
@@ -154,41 +100,3 @@ const redes = [
     text-decoration: none;
   }
 </style>
-
-<script>
-  const footer = document.querySelector<HTMLElement>('[data-footer]')!;
-  const video = footer.querySelector<HTMLVideoElement>('[data-peces]')!;
-  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let cargado = false;
-
-  const cargar = () => {
-    if (cargado) return;
-    cargado = true;
-    video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => {
-      s.src = s.dataset.src!;
-    });
-    video.load();
-  };
-
-  // Con menos movimiento queda la imagen fija (poster) y no se descarga el video.
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (quieto.matches) return;
-        if (e.isIntersecting) {
-          cargar();
-          video.play().catch(() => {});
-        } else if (cargado) {
-          video.pause();
-        }
-      },
-      { rootMargin: '300px 0px' }
-    );
-    io.observe(footer);
-  }
-
-  // si el usuario activa "reducir movimiento" con el video andando, se frena
-  quieto.addEventListener('change', (e) => {
-    if (e.matches) video.pause();
-  });
-</script>
