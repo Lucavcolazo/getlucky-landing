@@ -1,5 +1,5 @@
 ---
-import { apps } from '../data/apps';
+import { apps, precioApp } from '../data/apps';
 ---
 
 {
@@ -26,7 +26,7 @@ import { apps } from '../data/apps';
                     <span class:list={['apps__estado', { 'apps__estado--on': disponible }]}>
                       {app.estado}
                     </span>
-                    <span class="apps__precio">{app.precio}</span>
+                    <span class="apps__precio">{precioApp(app)}</span>
                   </span>
                 </a>
               </li>

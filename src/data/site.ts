@@ -12,7 +12,7 @@ export const site = {
   titulo: 'getLucky() | Microapps para negocios',
   tituloAusente: '// volvé, te espero',
   descripcion:
-    'Microapps simples para negocios, por suscripción mensual. Herramientas que resuelven un problema concreto y se usan desde el navegador.',
+    'Microapps simples para negocios. Las comprás una vez, las usás desde el navegador y tus datos quedan en tu dispositivo.',
   autor: { nombre: 'Luca Colazo', url: 'https://lucavcolazo.xyz' },
 
   // Único canal de contacto: MD de Instagram.
