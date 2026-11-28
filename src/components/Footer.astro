@@ -186,4 +186,9 @@ const redes = [
     );
     io.observe(footer);
   }
+
+  // si el usuario activa "reducir movimiento" con el video andando, se frena
+  quieto.addEventListener('change', (e) => {
+    if (e.matches) video.pause();
+  });
 </script>

@@ -1,10 +1,14 @@
 // Todos los links y datos de contacto viven acá. Cambialos en un solo lugar.
 
+// URL pública del sitio. Se usa en canonical, og:url, og:image, twitter:image,
+// sitemap y robots.txt. Cuando esté el dominio propio, cambiar solo esta línea.
+export const SITE_URL = 'https://getlucky-landing.netlify.app';
+
 const INSTAGRAM_USUARIO = 'getlucky.dev';
 
 export const site = {
   nombre: 'getLucky()',
-  url: 'https://getlucky.dev',
+  url: SITE_URL,
   titulo: 'getLucky() | Microapps para negocios',
   tituloAusente: '// volvé, te espero',
   descripcion:

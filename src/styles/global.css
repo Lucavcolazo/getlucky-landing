@@ -81,9 +81,14 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--naranja);
+  /* sobre fondos claros el naranja oscuro llega a 3:1; sobre negro va el puro */
+  outline: 3px solid var(--naranja-texto);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+.bg-negro :focus-visible {
+  outline-color: var(--naranja);
 }
 
 .sr-only {

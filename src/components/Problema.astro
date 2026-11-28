@@ -39,10 +39,11 @@ const casos = [
     <div class="container problema__head">
       <p class="tag">// el problema</p>
       <h2 id="problema-title" class="h2 problema__title">¿Cuánto tiempo se te va en tareas repetitivas?</h2>
+      <p class="problema__ejemplos" id="problema-ejemplos">// algunos ejemplos</p>
     </div>
 
     <div class="problema__viewport" data-viewport>
-      <ul class="problema__track" data-track>
+      <ul class="problema__track" data-track aria-labelledby="problema-ejemplos" aria-describedby="problema-nota">
         {
           casos.map((c) => (
             <li class="cartel" data-cartel>
@@ -61,8 +62,11 @@ const casos = [
       </ul>
     </div>
 
-    <div class="container">
+    <div class="container problema__pie">
       <div class="problema__progreso" aria-hidden="true"><span data-progreso></span></div>
+      <p class="problema__nota" id="problema-nota">
+        Son ejemplos de lo que se puede resolver. Las primeras apps salen pronto.
+      </p>
     </div>
   </div>
 </section>
@@ -86,10 +90,30 @@ const casos = [
     max-width: 14ch;
   }
 
+  .problema__ejemplos,
+  .problema__nota {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* etiqueta sobre hueso: naranja oscuro para texto chico (#9A3412) */
+  .problema__ejemplos {
+    margin-top: clamp(1rem, 2.5vh, 1.75rem);
+    color: var(--naranja-hueso);
+  }
+
+  .problema__nota {
+    margin-top: 0.875rem;
+    max-width: 80ch;
+    color: var(--texto-suave);
+  }
+
   @media (min-width: 900px) {
     .problema__title {
       max-width: 19ch;
-      font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+      font-size: clamp(2.5rem, 4.6vw, 4.25rem);
     }
   }
 
@@ -182,7 +206,16 @@ const casos = [
     position: sticky;
     top: var(--nav-h);
     height: calc(100svh - var(--nav-h));
-    padding-block: clamp(1.5rem, 5vh, 3.5rem);
+    padding-block: clamp(1rem, 3.5vh, 3rem);
+    gap: clamp(1rem, 3vh, 2.5rem);
+  }
+
+  .problema[data-pin] .problema__head .tag {
+    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+  }
+
+  .problema[data-pin] .cartel {
+    gap: clamp(0.9rem, 2vh, 1.5rem);
   }
 
   .problema[data-pin] .problema__viewport {
@@ -207,10 +240,15 @@ const casos = [
   const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
   const medir = () => {
-    const pin = mqPin.matches;
+    let pin = mqPin.matches;
     section.toggleAttribute('data-pin', pin);
     track.style.transform = '';
     carteles.forEach((c) => (c.style.transform = ''));
+    // si el contenido no entra en la pantalla fijada, queda como carrusel normal
+    if (pin && sticky.scrollHeight > sticky.clientHeight + 1) {
+      pin = false;
+      section.removeAttribute('data-pin');
+    }
     distancia = Math.max(0, track.scrollWidth - viewport.clientWidth);
     section.style.height = pin ? `${sticky.offsetHeight + distancia}px` : '';
     pintar();

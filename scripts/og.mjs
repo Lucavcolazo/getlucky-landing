@@ -26,13 +26,14 @@ const wordmark = (size, color = C.negro) =>
   );
 
 // ---- OG 1200x630 ----
-const og = h('div', { width: 1200, height: 630, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: C.crema, padding: '72px 80px' },
-  h('div', { fontFamily: 'JetBrains', fontSize: 26, color: '#6B6458' }, '// microapps para negocios'),
-  h('div', { display: 'flex', flexDirection: 'column' },
+const og = h('div', { position: 'relative', width: 1200, height: 630, display: 'flex', flexDirection: 'column', background: C.crema, padding: '64px 80px' },
+  h('div', { fontFamily: 'JetBrains', fontSize: 26, color: '#6B6458', flexShrink: 0 }, '// microapps para negocios'),
+  h('div', { display: 'flex', flexDirection: 'column', flexShrink: 0, marginTop: 70 },
     h('div', { fontFamily: 'JetBrains', fontSize: 72, color: C.suave, letterSpacing: -1.5, marginBottom: 4, marginLeft: 6 }, 'if (negocio)'),
     wordmark(200),
   ),
-  h('div', { fontFamily: 'JetBrains', fontSize: 28, color: C.negro }, 'getlucky.dev'),
+  // abajo a la izquierda, fijo (usuario de Instagram)
+  h('div', { position: 'absolute', left: 80, top: 540, fontFamily: 'JetBrains', fontSize: 28, color: C.negro }, '@getlucky.dev'),
 );
 
 const ogSvg = await satori(og, { width: 1200, height: 630, fonts });

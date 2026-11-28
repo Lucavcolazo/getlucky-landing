@@ -11,6 +11,8 @@ npm run og       # regenera og.png, favicon.svg y apple-touch-icon.png
 
 ## Pendientes
 
+- `src/data/site.ts`: `SITE_URL` es la URL pública (hoy `https://getlucky-landing.netlify.app`). Al comprar `getlucky.dev`, cambiar solo esa línea y correr `npm run build`.
+
 - `src/data/site.ts`: el contacto es solo por MD de Instagram (`ig.me/m/getlucky.dev`).
 - `src/data/apps.ts`: cuando haya una app, agregarla al array y la sección "Las apps" aparece sola.
 
