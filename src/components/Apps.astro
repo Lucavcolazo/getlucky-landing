@@ -1,0 +1,100 @@
+---
+import { apps } from '../data/apps';
+---
+
+{
+  apps.length > 0 && (
+    <section id="apps" class="apps section bg-crema" aria-labelledby="apps-title">
+      <div class="container">
+        <p class="tag">// apps</p>
+        <h2 id="apps-title" class="h2">Las apps.</h2>
+
+        <ul class="apps__lista">
+          {apps.map((app) => {
+            const disponible = app.estado === 'disponible';
+            const externo = /^https?:/.test(app.link);
+            return (
+              <li>
+                <a
+                  class="apps__fila"
+                  href={app.link}
+                  {...(externo ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  <span class="apps__nombre">{app.nombre}</span>
+                  <span class="apps__desc">{app.descripcion}</span>
+                  <span class="apps__meta">
+                    <span class:list={['apps__estado', { 'apps__estado--on': disponible }]}>
+                      {app.estado}
+                    </span>
+                    <span class="apps__precio">{app.precio}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .apps__lista {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linea-clara);
+  }
+
+  .apps__fila {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--linea-clara);
+    text-decoration: none;
+    color: var(--negro);
+  }
+
+  .apps__nombre {
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    transition: color 150ms ease;
+  }
+
+  .apps__fila:hover .apps__nombre {
+    color: var(--naranja-texto);
+  }
+
+  .apps__desc {
+    color: var(--texto-suave);
+    max-width: 50ch;
+  }
+
+  .apps__meta {
+    display: flex;
+    gap: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+    color: var(--apagado-claro);
+  }
+
+  .apps__estado--on {
+    color: var(--naranja-texto);
+  }
+
+  @media (min-width: 768px) {
+    .apps__fila {
+      grid-template-columns: minmax(10rem, 1fr) 2fr auto;
+      align-items: baseline;
+    }
+
+    .apps__meta {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+    }
+  }
+</style>

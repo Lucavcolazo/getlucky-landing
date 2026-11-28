@@ -1,0 +1,134 @@
+---
+import { canales } from '../data/site';
+---
+
+<section id="contacto" class="contacto bg-negro" aria-labelledby="contacto-title">
+  <div class="container">
+    <p class="tag">// contacto</p>
+    <h2 id="contacto-title" class="contacto__title">Escribime.</h2>
+    <p class="lead contacto__text">
+      Contame qué te come tiempo en tu negocio y vemos si una app lo resuelve.
+    </p>
+
+    <ul class="contacto__lista">
+      {
+        canales.map((c) => (
+          <li>
+            <a
+              class="contacto__fila"
+              href={c.link}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="contacto__canal">{c.canal}</span>
+              <span class="contacto__valor">{c.valor}</span>
+              <svg class="contacto__flecha" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    padding-top: var(--section-y);
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .contacto__title {
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    margin-left: -0.04em;
+  }
+
+  .contacto__text {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--texto-sobre-negro);
+  }
+
+  .contacto__lista {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linea-oscura);
+  }
+
+  .contacto__fila {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'canal flecha'
+      'valor flecha';
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    min-height: 44px;
+    padding-block: clamp(1.1rem, 2.5vw, 1.6rem);
+    border-bottom: 1px solid var(--linea-oscura);
+    color: var(--crema);
+    text-decoration: none;
+  }
+
+  .contacto__canal {
+    grid-area: canal;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+    color: var(--apagado-oscuro);
+  }
+
+  .contacto__valor {
+    grid-area: valor;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    transition: color 150ms ease;
+  }
+
+  .contacto__flecha {
+    grid-area: flecha;
+    width: clamp(1.5rem, 3vw, 2.25rem);
+    height: auto;
+    color: var(--naranja);
+    opacity: 0;
+    transform: translate(-6px, 6px);
+    transition:
+      opacity 180ms ease,
+      transform 220ms var(--ease-out);
+  }
+
+  .contacto__fila:hover .contacto__valor,
+  .contacto__fila:focus-visible .contacto__valor {
+    color: var(--naranja);
+  }
+
+  .contacto__fila:hover .contacto__flecha,
+  .contacto__fila:focus-visible .contacto__flecha {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: none) {
+    .contacto__flecha {
+      opacity: 1;
+      transform: none;
+      color: var(--apagado-oscuro);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .contacto__fila {
+      grid-template-columns: 10rem 1fr auto;
+      grid-template-areas: 'canal valor flecha';
+      column-gap: 2rem;
+    }
+  }
+</style>

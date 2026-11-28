@@ -1,0 +1,40 @@
+---
+import 'lenis/dist/lenis.css';
+---
+
+<script>
+  import Lenis from 'lenis';
+
+  declare global {
+    interface Window {
+      lenis?: Lenis;
+    }
+  }
+
+  // Scroll suave solo con mouse/trackpad y si el usuario no pidió menos movimiento.
+  // En pantallas táctiles queda el scroll nativo del celular.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+    window.lenis = lenis;
+
+    const raf = (t: number) => {
+      lenis.raf(t);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+
+    // Links a anclas (#faq, etc.): scroll suave.
+    // Los listeners de cada link (ej.: cerrar el menú) corren antes que este.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const hash = a.getAttribute('href')!;
+      const destino = hash === '#' ? null : document.querySelector<HTMLElement>(hash);
+      if (!destino) return;
+      e.preventDefault();
+      // Lenis ya respeta el scroll-padding-top del html (alto de la navbar)
+      lenis.scrollTo(hash === '#inicio' ? 0 : destino);
+      history.pushState(null, '', hash);
+    });
+  }
+</script>

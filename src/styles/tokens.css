@@ -1,0 +1,37 @@
+:root {
+  /* color */
+  --negro: #141210;
+  --hueso: #e6dcc8;
+  --crema: #f7f1e3;
+  --naranja: #ff5a1f;
+  --naranja-texto: #c2410c;
+  --naranja-hueso: #9a3412;
+  --texto-suave: #3a352d;
+  --apagado-claro: #6b6458;
+  --apagado-oscuro: #a39c8f;
+  --texto-sobre-negro: #d8cfbe;
+  --linea-clara: #d4c8b0;
+  --linea-oscura: #3a352d;
+
+  /* tipografía */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --fs-hero: clamp(4rem, 13vw, 11.5rem);
+  --fs-h2: clamp(2.5rem, 6.5vw, 5.5rem);
+  --fs-h3: clamp(1.5rem, 3vw, 2.125rem);
+  --fs-lead: clamp(1.25rem, 2.2vw, 1.75rem);
+  --fs-body: 1.125rem;
+  --fs-mono: 0.9375rem;
+
+  /* layout */
+  --max-w: 1200px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-y: clamp(5rem, 11vw, 9.5rem);
+  --nav-h: 4.25rem;
+
+  --r-block: 24px;
+  --r-btn: 12px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

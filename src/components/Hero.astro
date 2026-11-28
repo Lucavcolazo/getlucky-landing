@@ -1,0 +1,213 @@
+---
+import { site } from '../data/site';
+
+const condicion = 'if (negocio)';
+const chars = [...condicion];
+// Línea de tiempo (ms). El contenido termina de entrar en ~1,8 s;
+// después solo queda el cursor parpadeando.
+const T_TYPE_START = 200;
+const T_CHAR = 42;
+const T_WORD = T_TYPE_START + chars.length * T_CHAR - 20; // ~680, se solapa apenas con el tipeo
+const T_PARENS = T_WORD + 280;
+const T_CURSOR = T_PARENS + 260;
+const T_REST = T_WORD + 380;
+---
+
+<section
+  id="inicio"
+  class="hero bg-crema"
+  aria-labelledby="hero-title"
+  style={`--t-word:${T_WORD}ms;--t-parens:${T_PARENS}ms;--t-cursor:${T_CURSOR}ms;--t-rest:${T_REST}ms`}
+>
+  <div class="container hero__inner">
+    <p class="tag hero__tag">// microapps para negocios</p>
+
+    <h1 id="hero-title" class="hero__title">
+      <span class="sr-only">if (negocio) getLucky()</span>
+      <span class="hero__visual" aria-hidden="true" translate="no">
+        <span class="hero__if"
+          >{chars.map((c, i) => (
+            <span class="hero__ch" style={`--d:${T_TYPE_START + i * T_CHAR}ms`}>{c}</span>
+          ))}</span
+        >
+        <span class="hero__wm"
+          ><span class="hero__word">getLucky</span><span class="hero__parens">()</span><span
+            class="hero__cursor"></span></span
+        >
+      </span>
+    </h1>
+
+    <div class="hero__rest">
+      <p class="hero__lead" style="--n:0">
+        <strong>Microapps para negocios reales.</strong>{" "}
+        Herramientas simples que resuelven un problema concreto de tu negocio.
+      </p>
+
+      <div class="hero__ctas" style="--n:1">
+        <a class="btn btn--negro" href={site.md} target="_blank" rel="noopener">
+          Escribime por Instagram
+        </a>
+        <a class="btn btn--borde" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+
+      <p class="hero__soon" style="--n:2">// primeras apps: próximamente</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--nav-h));
+    padding-block: clamp(3rem, 8vh, 6rem);
+  }
+
+  .hero__tag {
+    margin-bottom: clamp(1.5rem, 4vh, 2.75rem);
+  }
+
+  .hero__title {
+    margin: 0;
+    line-height: 1;
+    letter-spacing: normal;
+  }
+
+  .hero__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__if {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: calc(var(--fs-hero) * 0.4);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    white-space: pre;
+    color: var(--texto-suave);
+    /* alineación óptica con la g del wordmark */
+    margin-left: 0.04em;
+  }
+
+  .hero__wm {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    font-size: var(--fs-hero);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+    color: var(--negro);
+    margin-left: -0.04em;
+  }
+
+  .hero__parens {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: -0.2em;
+    color: var(--naranja);
+    margin-left: -0.02em;
+  }
+
+  .hero__cursor {
+    position: absolute;
+    left: 100%;
+    bottom: 0.02em;
+    width: max(3px, 0.035em);
+    height: 0.82em;
+    margin-left: 0.1em;
+    border-radius: 2px;
+    background: var(--naranja);
+    opacity: 0;
+  }
+
+  .hero__rest {
+    margin-top: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero__lead {
+    max-width: 40ch;
+    font-size: var(--fs-lead);
+    line-height: 1.38;
+    color: var(--texto-suave);
+  }
+
+  .hero__lead strong {
+    font-weight: 700;
+    color: var(--negro);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: clamp(1.75rem, 4vh, 2.5rem);
+  }
+
+  .hero__soon {
+    margin-top: clamp(2rem, 5vh, 3rem);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+    color: var(--naranja-texto);
+  }
+
+  /* ---------- animación de carga (solo si el usuario no pidió menos movimiento) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__tag {
+      animation: soft-in 600ms var(--ease-out) 40ms both;
+    }
+
+    /* tipeo: cada letra entra suave en vez de aparecer de golpe */
+    .hero__ch {
+      display: inline-block;
+      animation: type-in 260ms var(--ease-out) var(--d) both;
+    }
+
+    .hero__word {
+      display: inline-block;
+      animation: rise 900ms var(--ease-out) var(--t-word) both;
+    }
+
+    .hero__parens {
+      display: inline-block;
+      animation: parens-in 700ms var(--ease-out) var(--t-parens) both;
+    }
+
+    .hero__cursor {
+      animation: blink 1000ms ease-in-out var(--t-cursor) infinite;
+    }
+
+    .hero__rest > * {
+      animation: soft-in 800ms var(--ease-out) calc(var(--t-rest) + var(--n, 0) * 90ms) both;
+    }
+
+    @keyframes type-in {
+      from { opacity: 0; transform: translateY(0.12em); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
+
+    @keyframes parens-in {
+      from { opacity: 0; transform: translateX(-0.08em) scale(0.94); filter: blur(4px); }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0; }
+      30%, 65% { opacity: 1; }
+    }
+
+    @keyframes soft-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+</style>

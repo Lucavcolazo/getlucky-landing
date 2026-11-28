@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="a-medida" class="medida section bg-negro" aria-labelledby="medida-title">
+  <div class="container">
+    <p class="tag">// a medida</p>
+    <div class="medida__grid">
+      <h2 id="medida-title" class="h2 medida__title">¿Necesitás algo que no está en la lista?</h2>
+      <div class="medida__body">
+        <p class="medida__text">
+          Además de las microapps, desarrollo software a pedido para tu negocio. Me contás qué
+          necesitás y te paso un presupuesto.
+        </p>
+        <a class="btn btn--naranja" href={site.md} target="_blank" rel="noopener">
+          Contame tu idea
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .medida__grid {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .medida__title {
+    max-width: 14ch;
+  }
+
+  .medida__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .medida__text {
+    max-width: 34ch;
+    font-size: var(--fs-lead);
+    font-weight: 450;
+    line-height: 1.35;
+    color: var(--texto-sobre-negro);
+  }
+
+  @media (min-width: 960px) {
+    .medida__grid {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+    }
+  }
+</style>

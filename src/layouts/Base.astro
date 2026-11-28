@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/global.css';
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import { site } from '../data/site';
+import SmoothScroll from '../components/SmoothScroll.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title = site.titulo, description = site.descripcion, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F7F1E3" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="if (negocio) getLucky()" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <slot />
+    <SmoothScroll />
+
+    <script is:inline define:vars={{ titulo: title, ausente: site.tituloAusente }}>
+      document.addEventListener('visibilitychange', () => {
+        document.title = document.hidden ? ausente : titulo;
+      });
+    </script>
+    <script is:inline>
+      console.log(
+        '%c\n' +
+          '              _   _               _            __ __ \n' +
+          '   __ _  ___ | |_| |   _   _  ___| | ___   _  / / \\ \\\n' +
+          "  / _` |/ _ \\| __| |  | | | |/ __| |/ / | | || |   | |\n" +
+          ' | (_| |  __/| |_| |__| |_| | (__|   <| |_| || |   | |\n' +
+          '  \\__, |\\___| \\__|_____\\__,_|\\___|_|\\_\\\\__, | \\_\\ /_/ \n' +
+          '  |___/                               |___/          \n',
+        'color:#FF5A1F;font-family:monospace;font-weight:bold'
+      );
+      console.log(
+        '%c¿Sos dev? Escribime, capaz armamos algo juntos.',
+        'font-family:monospace;font-size:13px'
+      );
+    </script>
+  </body>
+</html>

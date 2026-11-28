@@ -1,0 +1,43 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'xl';
+  class?: string;
+  /** Oculta el wordmark visual para lectores de pantalla (cuando el texto ya está en otro lado). */
+  decorative?: boolean;
+}
+
+const { size = 'md', class: className, decorative = false } = Astro.props;
+---
+
+<span
+  class:list={['wordmark', `wordmark--${size}`, className]}
+  aria-hidden={decorative ? 'true' : undefined}
+  translate="no"
+><span class="wordmark__word">getLucky</span><span class="wordmark__parens">()</span></span>
+
+<style>
+  .wordmark {
+    --wm-parens: var(--naranja);
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  .wordmark__parens {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: -0.2em;
+    color: var(--wm-parens);
+    margin-left: -0.02em;
+    /* compensa el interletrado negativo del último carácter */
+    padding-right: 0.2em;
+  }
+
+  .wordmark--sm { font-size: 1.5rem; }
+  .wordmark--md { font-size: var(--fs-h3); }
+  .wordmark--xl { font-size: var(--fs-hero); }
+</style>

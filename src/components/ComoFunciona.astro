@@ -1,0 +1,78 @@
+---
+const pasos = [
+  'Elegís la app que resuelve tu problema.',
+  'Te suscribís por mes. Sin instalar nada.',
+  'La usás desde el primer día.',
+];
+---
+
+<section id="como-funciona" class="como section bg-crema" aria-labelledby="como-title">
+  <div class="container">
+    <p class="tag">// así funciona</p>
+    <h2 id="como-title" class="h2">Simple de punta a punta.</h2>
+
+    <ol class="como__pasos">
+      {
+        pasos.map((p, i) => (
+          <li class:list={['como__paso', { 'como__paso--final': i === pasos.length - 1 }]}>
+            <span class="como__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p class="como__texto">{p}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .como__pasos {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .como__paso {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2.5rem, 8vw, 6rem);
+    min-height: clamp(13rem, 26vw, 20rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--r-block);
+    background: var(--hueso);
+  }
+
+  .como__paso--final {
+    background: var(--negro);
+    color: var(--crema);
+  }
+
+  .como__num {
+    font-family: var(--font-mono);
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--naranja-texto);
+  }
+
+  .como__paso--final .como__num {
+    color: var(--naranja);
+  }
+
+  .como__texto {
+    max-width: 16ch;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 900px) {
+    .como__pasos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

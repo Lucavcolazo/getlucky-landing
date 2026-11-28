@@ -1,0 +1,130 @@
+---
+import Trebol from './Trebol.astro';
+---
+
+<section class="manifiesto bg-naranja" aria-labelledby="manifiesto-title" data-manifiesto>
+  <div class="container manifiesto__inner">
+    <p class="tag">// manifiesto</p>
+
+    <Trebol class="manifiesto__trebol" />
+
+    <p class="manifiesto__code" translate="no">
+      <span class="manifiesto__kw">if</span> (negocio) getLucky()
+    </p>
+    <p class="manifiesto__note">// traducido:</p>
+    <h2 id="manifiesto-title" class="manifiesto__title">
+      Si tenés un negocio, la suerte corre por mi cuenta.
+    </h2>
+  </div>
+</section>
+
+<style>
+  .manifiesto {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section-y);
+  }
+
+  .manifiesto__inner {
+    position: relative;
+  }
+
+  .manifiesto__code {
+    display: inline-block;
+    padding: 0.55em 0.8em;
+    border: 2px solid var(--negro);
+    border-radius: var(--r-btn);
+    font-family: var(--font-mono);
+    font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .manifiesto__kw {
+    font-weight: 700;
+  }
+
+  .manifiesto__note {
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+  }
+
+  .manifiesto__title {
+    position: relative;
+    margin-top: 0.75rem;
+    max-width: 12ch;
+    font-size: clamp(2.75rem, 7.4vw, 6.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .manifiesto__trebol {
+    width: 112px;
+    height: auto;
+    margin-bottom: 1.75rem;
+    color: var(--negro);
+    transform: rotate(var(--rot, 0deg));
+    transform-origin: 50% 55%;
+  }
+
+  @media (min-width: 900px) {
+    .manifiesto__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'tag    trebol'
+        'code   trebol'
+        'note   trebol'
+        'title  trebol';
+      align-content: center;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .manifiesto__inner > .tag { grid-area: tag; }
+    .manifiesto__code { grid-area: code; justify-self: start; }
+    .manifiesto__note { grid-area: note; }
+    .manifiesto__title { grid-area: title; }
+
+    .manifiesto__trebol {
+      grid-area: trebol;
+      align-self: center;
+      width: clamp(260px, 28vw, 400px);
+      margin: 0;
+    }
+  }
+</style>
+
+<script>
+  // El trébol gira siguiendo el scroll mientras la sección está en pantalla.
+  const section = document.querySelector<HTMLElement>('[data-manifiesto]');
+  const trebol = section?.querySelector<SVGElement>('.manifiesto__trebol');
+  const mq = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (section && trebol) {
+    let frame = 0;
+    const pintar = () => {
+      frame = 0;
+      if (!mq.matches) {
+        trebol.style.removeProperty('--rot');
+        return;
+      }
+      const r = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 cuando la sección asoma abajo, 1 cuando se va por arriba
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      trebol.style.setProperty('--rot', `${-18 + p * 30}deg`);
+    };
+    const pedir = () => {
+      if (!frame) frame = requestAnimationFrame(pintar);
+    };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir, { passive: true });
+    mq.addEventListener('change', pedir);
+    pintar();
+  }
+</script>

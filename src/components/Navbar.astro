@@ -1,0 +1,458 @@
+---
+import Wordmark from './Wordmark.astro';
+import { navLinks, site } from '../data/site';
+
+// Íconos de trazo, dibujados "a mano" como los del portfolio.
+// Cada uno tiene su propia animación en hover (ver estilos).
+const iconos: Record<string, string> = {
+  engranaje:
+    '<g class="ico-gira"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3.1M12 18.1v3.1M2.8 12h3.1M18.1 12h3.1M5.5 5.6l2.2 2.1M16.3 16.3l2.2 2.2M5.6 18.5l2.1-2.2M16.3 7.7l2.2-2.1"/></g>',
+  lapiz:
+    '<g class="ico-escribe"><path d="M15.6 4.6c1-.9 2.4-.9 3.3.1.9 1 .8 2.3-.1 3.2L8.4 18.2l-4.3 1.3 1.2-4.2z"/><path d="M13.7 6.6l3.6 3.5"/></g>',
+  pregunta:
+    '<g class="ico-salta"><path d="M8.6 8.7c.1-2.2 1.7-3.8 3.6-3.8 2 0 3.6 1.4 3.6 3.3 0 2.6-3.6 3-3.7 5.9"/><path d="M12.1 18.6v.3"/></g>',
+};
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__bar">
+    <a href="#inicio" class="nav__logo" aria-label="getLucky(), ir al inicio">
+      <Wordmark size="sm" decorative />
+    </a>
+
+    <nav class="nav__center" aria-label="Principal">
+      <span class="nav__indicator" aria-hidden="true" data-indicator></span>
+      <ul class="nav__tags">
+        {
+          navLinks.map((l) => (
+            <li>
+              <a class="nav__tag" href={l.href} aria-label={l.label} data-tag={l.href}>
+                <svg
+                  class="nav__ico"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  set:html={iconos[l.icono]}
+                />
+                <span class="nav__label" aria-hidden="true">
+                  {[...l.label].map((c, i) => (
+                    <span class="nav__ch" style={`--i:${i}`}>{c}</span>
+                  ))}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn--negro btn--sm nav__cta" href={site.md} target="_blank" rel="noopener">
+      Escribime
+    </a>
+
+    <button
+      class="nav__toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+      data-menu-toggle
+    >
+      <span class="nav__toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu-mobile" data-menu hidden>
+  <nav class="container menu__inner" aria-label="Menú" tabindex="-1">
+    <ul>
+      {navLinks.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+    </ul>
+    <a class="btn btn--negro menu__cta" href={site.md} target="_blank" rel="noopener" data-menu-link>
+      Escribime por Instagram
+    </a>
+  </nav>
+</div>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(247 241 227 / 0.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+  }
+
+  .nav[data-scrolled] {
+    border-bottom-color: var(--linea-clara);
+  }
+
+  .nav[data-open] {
+    background: var(--crema);
+    border-bottom-color: transparent;
+  }
+
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+  }
+
+  .nav__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--negro);
+    justify-self: start;
+  }
+
+  .nav__center,
+  .nav__cta {
+    display: none;
+  }
+
+  /* ---------- tags centrados ---------- */
+
+  .nav__center {
+    position: relative;
+  }
+
+  .nav__tags {
+    display: flex;
+    gap: 0.375rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--w, 0px);
+    transform: translateX(var(--x, 0px));
+    border-radius: var(--r-btn);
+    background: var(--negro);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 380ms var(--ease-out),
+      width 380ms var(--ease-out),
+      opacity 200ms ease;
+  }
+
+  .nav__indicator[data-on] {
+    opacity: 1;
+  }
+
+  .nav__tag {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border: 1.5px solid var(--linea-clara);
+    border-radius: var(--r-btn);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--negro);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 250ms ease,
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .nav__tag:hover {
+    border-color: var(--negro);
+  }
+
+  .nav__tag[data-active] {
+    color: var(--crema);
+    border-color: transparent;
+  }
+
+  .nav__ico {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+    color: var(--naranja-texto);
+    transition: color 250ms ease;
+  }
+
+  .nav__tag[data-active] .nav__ico {
+    color: var(--naranja);
+  }
+
+  .nav__label {
+    display: inline-flex;
+  }
+
+  .nav__ch {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .nav__ico :global(g) {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
+  .nav__ico :global(.ico-escribe) {
+    transform-origin: 15% 85%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav__tag:hover .nav__ch,
+    .nav__tag:focus-visible .nav__ch {
+      animation: ola 420ms var(--ease-out) calc(var(--i) * 22ms) both;
+    }
+
+    .nav__tag:hover :global(.ico-gira),
+    .nav__tag:focus-visible :global(.ico-gira) {
+      animation: gira 900ms cubic-bezier(0.5, -0.35, 0.3, 1.4) infinite;
+    }
+
+    .nav__tag:hover :global(.ico-escribe),
+    .nav__tag:focus-visible :global(.ico-escribe) {
+      animation: escribe 700ms ease-in-out infinite;
+    }
+
+    .nav__tag:hover :global(.ico-salta),
+    .nav__tag:focus-visible :global(.ico-salta) {
+      animation: salta 650ms var(--ease-out) infinite;
+    }
+
+    @keyframes ola {
+      40% { transform: translateY(-3px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes gira {
+      to { transform: rotate(90deg); }
+    }
+
+    @keyframes escribe {
+      25% { transform: rotate(-9deg) translateX(-1px); }
+      75% { transform: rotate(7deg) translateX(1px); }
+    }
+
+    @keyframes salta {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      35% { transform: translateY(-3px) rotate(-10deg); }
+      65% { transform: translateY(0) rotate(6deg); }
+    }
+  }
+
+  /* ---------- botón de menú (mobile) ---------- */
+
+  .nav__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    background: none;
+    border: 0;
+    border-radius: var(--r-btn);
+    cursor: pointer;
+  }
+
+  .nav__toggle-lines {
+    position: relative;
+    width: 24px;
+    height: 12px;
+  }
+
+  .nav__toggle-lines span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: var(--negro);
+    border-radius: 2px;
+    transition: transform 220ms var(--ease-out), top 220ms var(--ease-out);
+  }
+
+  .nav__toggle-lines span:first-child { top: 0; }
+  .nav__toggle-lines span:last-child { top: calc(100% - 2.5px); }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-lines span:first-child {
+    top: calc(50% - 1.25px);
+    transform: rotate(45deg);
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-lines span:last-child {
+    top: calc(50% - 1.25px);
+    transform: rotate(-45deg);
+  }
+
+  /* ---------- menú mobile a pantalla completa ---------- */
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--crema);
+    padding-top: var(--nav-h);
+    overflow-y: auto;
+  }
+
+  .menu[hidden] {
+    display: none;
+  }
+
+  .menu__inner {
+    outline: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-block: 2rem 3rem;
+  }
+
+  .menu ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .menu ul a {
+    display: block;
+    padding-block: 0.35rem;
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--negro);
+    text-decoration: none;
+  }
+
+  .menu__cta {
+    align-self: flex-start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:not([hidden]) {
+      animation: menu-in 220ms var(--ease-out);
+    }
+
+    @keyframes menu-in {
+      from { opacity: 0; }
+    }
+  }
+
+  @media (min-width: 768px) {
+    .nav__bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+    }
+
+    .nav__center { display: block; justify-self: center; }
+    .nav__cta { display: inline-flex; justify-self: end; }
+    .nav__toggle { display: none; }
+    .menu { display: none !important; }
+  }
+
+  @media (min-width: 768px) and (max-width: 899px) {
+    .nav__ico { display: none; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+
+  const onScroll = () => nav.toggleAttribute('data-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- indicador de sección activa ----------
+  const indicator = document.querySelector<HTMLElement>('[data-indicator]')!;
+  const tags = [...document.querySelectorAll<HTMLAnchorElement>('[data-tag]')];
+  let activo: HTMLAnchorElement | null = null;
+
+  const moverIndicador = () => {
+    if (!activo) {
+      indicator.removeAttribute('data-on');
+      return;
+    }
+    const aparece = !indicator.hasAttribute('data-on');
+    // si recién aparece, se ubica en el lugar sin deslizarse desde la izquierda
+    if (aparece) indicator.style.transition = 'opacity 200ms ease';
+    indicator.style.setProperty('--x', `${activo.parentElement!.offsetLeft}px`);
+    indicator.style.setProperty('--w', `${activo.offsetWidth}px`);
+    if (aparece) {
+      void indicator.offsetWidth;
+      indicator.style.transition = '';
+    }
+    indicator.setAttribute('data-on', '');
+  };
+
+  const activar = (tag: HTMLAnchorElement | null) => {
+    if (tag === activo) return;
+    activo?.removeAttribute('data-active');
+    activo?.removeAttribute('aria-current');
+    activo = tag;
+    activo?.setAttribute('data-active', '');
+    activo?.setAttribute('aria-current', 'location');
+    moverIndicador();
+  };
+
+  const visibles = new Set<string>();
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visibles.add(`#${e.target.id}`) : visibles.delete(`#${e.target.id}`)));
+      activar(tags.find((t) => visibles.has(t.dataset.tag!)) ?? null);
+    },
+    // franja fina en el medio de la pantalla: activa la sección que la cruza
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  tags.forEach((t) => {
+    const s = document.querySelector(t.dataset.tag!);
+    if (s) io.observe(s);
+  });
+  window.addEventListener('resize', moverIndicador, { passive: true });
+  document.fonts?.ready.then(moverIndicador);
+
+  // ---------- menú mobile ----------
+  const setOpen = (open: boolean, { restoreFocus = true } = {}) => {
+    menu.hidden = !open;
+    nav.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) window.lenis?.stop();
+    else window.lenis?.start();
+    if (open) menu.querySelector<HTMLElement>('nav')?.focus();
+    else if (restoreFocus) toggle.focus();
+  };
+
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+
+  menu.querySelectorAll('[data-menu-link]').forEach((a) =>
+    a.addEventListener('click', () => setOpen(false, { restoreFocus: false }))
+  );
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    if (e.matches && !menu.hidden) setOpen(false, { restoreFocus: false });
+  });
+</script>

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Trebol from '../components/Trebol.astro';
+import Wordmark from '../components/Wordmark.astro';
+---
+
+<Base title="// 404: acá no hay suerte. | getLucky()" noindex>
+  <main class="nf bg-crema">
+    <div class="container nf__inner">
+      <a href="/" class="nf__logo" aria-label="getLucky(), ir al inicio"><Wordmark size="sm" decorative /></a>
+      <Trebol class="nf__trebol" />
+      <h1 class="nf__title">// 404: acá no hay suerte.</h1>
+      <a class="btn btn--negro" href="/">Volver al inicio</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    display: flex;
+    min-height: 100svh;
+    padding-block: 2rem clamp(3rem, 8vh, 6rem);
+  }
+
+  .nf__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nf__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--negro);
+    text-decoration: none;
+    margin-bottom: auto;
+  }
+
+  .nf__trebol {
+    width: clamp(160px, 40vw, 300px);
+    height: auto;
+    margin-top: clamp(3rem, 8vh, 5rem);
+    color: var(--naranja);
+  }
+
+  .nf__title {
+    margin-top: clamp(2rem, 5vh, 3rem);
+    margin-bottom: clamp(2rem, 5vh, 3rem);
+    max-width: 14ch;
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .nf .btn {
+    margin-bottom: auto;
+  }
+</style>
