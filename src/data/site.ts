@@ -2,7 +2,7 @@
 
 // URL pública del sitio. Se usa en canonical, og:url, og:image, twitter:image,
 // sitemap y robots.txt. Cuando esté el dominio propio, cambiar solo esta línea.
-export const SITE_URL = 'https://getlucky-landing.netlify.app';
+export const SITE_URL = 'https://getlucky-landing.pages.dev';
 
 const INSTAGRAM_USUARIO = 'getlucky.dev';
 
