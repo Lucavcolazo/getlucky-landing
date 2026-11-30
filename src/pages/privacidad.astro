@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+// Política de privacidad de getLucky() y sus microapps (incluye Caja y su bot de WhatsApp, Chacho).
+// Meta la pide para publicar la app de WhatsApp: la URL es /privacidad y el borrado de datos está en #borrar-datos.
+const actualizada = '30 de noviembre de 2026';
+const mail = 'luckylab00@gmail.com';
+---
+
+<Base
+  title="Política de privacidad | getLucky()"
+  description="Qué datos usan las microapps de getLucky() y Chacho, el bot de WhatsApp de Caja, para qué, con quién se comparten y cómo pedir que se borren."
+>
+  <header class="priv-top bg-crema">
+    <div class="container">
+      <a href="/" class="priv-top__logo" aria-label="getLucky(), ir al inicio"><Wordmark size="sm" decorative /></a>
+    </div>
+  </header>
+
+  <main class="priv bg-crema">
+    <article class="container priv__doc">
+      <p class="tag">// privacidad</p>
+      <h1 class="priv__title">Política de privacidad</h1>
+      <p class="priv__fecha">Última actualización: {actualizada}</p>
+
+      <p class="priv__intro">
+        En getLucky() hacemos microapps para negocios y personas. Acá contamos, sin vueltas, qué datos usamos, para qué y qué
+        podés hacer con ellos. Vale para el sitio, para las microapps y para <strong>Caja</strong> y su bot de
+        WhatsApp, <strong>Chacho</strong>.
+      </p>
+
+      <nav class="priv__indice" aria-label="Contenido">
+        <ol>
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#datos">Qué datos usamos</a></li>
+          <li><a href="#para-que">Para qué</a></li>
+          <li><a href="#whatsapp">WhatsApp y Chacho</a></li>
+          <li><a href="#terceros">Con quién se comparten</a></li>
+          <li><a href="#cuanto">Cuánto tiempo los guardamos</a></li>
+          <li><a href="#borrar-datos">Cómo pedir que se borren</a></li>
+          <li><a href="#derechos">Tus derechos</a></li>
+        </ol>
+      </nav>
+
+      <section id="quienes">
+        <h2>1. Quiénes somos</h2>
+        <p>
+          getLucky() es un proyecto de {site.autor.nombre}, en Argentina. Somos responsables de los datos que se usan en
+          nuestras microapps. Para cualquier consulta sobre privacidad escribinos a{' '}
+          <a href={`mailto:${mail}`}>{mail}</a> o por <a href={site.md} target="_blank" rel="noopener">Instagram</a>.
+        </p>
+      </section>
+
+      <section id="datos">
+        <h2>2. Qué datos usamos</h2>
+        <ul>
+          <li><strong>Tu mail</strong>, para entrar a las microapps, mandarte la confirmación de compra y avisarte cosas de tu cuenta.</li>
+          <li>
+            <strong>Datos de pago.</strong> Los pagos y las suscripciones los procesa Mercado Pago. Nosotros recibimos si el pago
+            se aprobó, el monto, la fecha y el mail. <strong>Nunca vemos ni guardamos los datos de tu tarjeta.</strong>
+          </li>
+          <li>
+            <strong>En Caja:</strong> tu número de WhatsApp, lo que le mandás a Chacho (montos, descripciones y, si las mandás,
+            fotos de tickets) y los movimientos, categorías y resúmenes que se arman con eso.
+          </li>
+          <li>
+            <strong>Datos técnicos mínimos</strong> (dirección IP, fecha y hora de cada pedido) para que el servicio funcione,
+            frenar abusos y resolver errores.
+          </li>
+        </ul>
+        <p>
+          Las microapps de pago único guardan tus datos en tu propio dispositivo: esos no llegan a nuestros servidores. Caja
+          es distinta porque funciona por WhatsApp, y por eso guarda tus movimientos en nuestra base de datos.
+        </p>
+      </section>
+
+      <section id="para-que">
+        <h2>3. Para qué los usamos</h2>
+        <ul>
+          <li>Para darte el servicio que contrataste: anotar tus gastos e ingresos, mostrarte tu panel y responderte.</li>
+          <li>Para cobrar la suscripción y saber si está al día.</li>
+          <li>Para darte soporte y avisarte cambios importantes del servicio.</li>
+        </ul>
+        <p>
+          <strong>No vendemos tus datos, no los usamos para publicidad y no los compartimos con nadie para que te ofrezcan cosas.</strong>
+        </p>
+      </section>
+
+      <section id="whatsapp">
+        <h2>4. WhatsApp y Chacho</h2>
+        <ul>
+          <li>Chacho usa la API oficial de WhatsApp Business, de Meta.</li>
+          <li>
+            Solo atiende números que vos conectaste desde tu panel de Caja con un código. Si alguien más le escribe, no anota nada.
+          </li>
+          <li>
+            <strong>Chacho solo contesta.</strong> No escribe primero, no manda promociones y no comparte tu número con otros usuarios.
+          </li>
+          <li>Usa lo que le mandás únicamente para anotar tus movimientos y contestarte sobre ellos.</li>
+          <li>Podés desconectar tu número cuando quieras desde el panel de Caja, en la sección WhatsApp.</li>
+        </ul>
+      </section>
+
+      <section id="terceros">
+        <h2>5. Con quién se comparten</h2>
+        <p>Usamos estos servicios para que todo funcione. Cada uno trata los datos solo para lo que les pedimos:</p>
+        <ul>
+          <li><strong>Meta (WhatsApp Business):</strong> para recibir y mandar los mensajes de Chacho.</li>
+          <li><strong>Supabase:</strong> base de datos y acceso con tu mail.</li>
+          <li><strong>Cloudflare:</strong> donde corren el sitio y las apps.</li>
+          <li><strong>Mercado Pago:</strong> cobros y suscripciones.</li>
+          <li><strong>Brevo:</strong> envío de mails (confirmaciones de compra).</li>
+          <li>
+            <strong>Anthropic:</strong> cuando Chacho necesita leer una foto de un ticket o un mensaje enredado, se lo pasa a su
+            modelo de IA para entenderlo. Anthropic no usa esos datos para entrenar sus modelos.
+          </li>
+        </ul>
+        <p>
+          Algunos de estos servicios guardan datos fuera de Argentina. Solo compartimos datos con otros si la ley nos obliga.
+        </p>
+      </section>
+
+      <section id="cuanto">
+        <h2>6. Cuánto tiempo los guardamos</h2>
+        <p>
+          Mientras tengas tu cuenta. Si tu suscripción se corta, tus datos de Caja quedan guardados para que, si volvés, esté todo
+          como lo dejaste. Si preferís que no, pedinos que los borremos. Los registros de pagos se pueden guardar más tiempo si la
+          ley lo exige.
+        </p>
+      </section>
+
+      <section id="borrar-datos">
+        <h2>7. Cómo pedir que se borren tus datos</h2>
+        <ol>
+          <li>
+            Escribinos a <a href={`mailto:${mail}`}>{mail}</a> desde el mail con el que entrás, con el asunto{' '}
+            <strong>«Borrar mis datos»</strong>. Si usás Caja, poné también el número de WhatsApp que conectaste.
+          </li>
+          <li>Te confirmamos que recibimos el pedido.</li>
+          <li>
+            En hasta <strong>30 días</strong> borramos tu cuenta, tu número, tus mensajes y tus movimientos, y te avisamos cuando
+            esté hecho. Solo guardamos lo que la ley nos obligue (por ejemplo, el registro de un pago).
+          </li>
+        </ol>
+        <p>Si querés llevarte tus datos antes, Caja te deja exportar tus movimientos en CSV desde el panel.</p>
+      </section>
+
+      <section id="derechos">
+        <h2>8. Tus derechos</h2>
+        <p>
+          Podés pedirnos acceder a tus datos, corregirlos o borrarlos cuando quieras, gratis, escribiendo a{' '}
+          <a href={`mailto:${mail}`}>{mail}</a>. Te respondemos dentro de los plazos de la Ley 25.326 de Protección de Datos
+          Personales.
+        </p>
+        <p>
+          La Agencia de Acceso a la Información Pública, como órgano de control de la Ley 25.326, atiende las denuncias y reclamos
+          de quienes consideren afectados sus derechos sobre sus datos personales.
+        </p>
+        <p>
+          Las microapps están pensadas para mayores de 18 años. Si cambiamos esta política, actualizamos la fecha de arriba y, si
+          el cambio es importante, te avisamos.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .priv-top {
+    padding-top: 1.25rem;
+  }
+
+  .priv-top__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--negro);
+    text-decoration: none;
+  }
+
+  .priv {
+    padding-block: clamp(2.5rem, 7vw, 5rem) var(--section-y);
+  }
+
+  .priv__doc {
+    max-width: calc(68ch + 2 * var(--gutter));
+  }
+
+  .priv__title {
+    margin-top: 0.75rem;
+    font-size: var(--fs-h2);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .priv__fecha {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    color: var(--apagado-claro);
+  }
+
+  .priv__intro {
+    margin-top: 2rem;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    color: var(--texto-suave);
+  }
+
+  .priv__indice {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--linea-clara);
+    border-radius: var(--r-btn);
+  }
+
+  .priv__indice ol {
+    display: grid;
+    gap: 0.25rem;
+    padding-left: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+
+  .priv section {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .priv h2 {
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .priv section p,
+  .priv section ul,
+  .priv section ol {
+    margin-top: 1rem;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--texto-suave);
+  }
+
+  .priv section ul,
+  .priv section ol {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.25rem;
+  }
+
+  .priv strong {
+    color: var(--negro);
+    font-weight: 600;
+  }
+
+  .priv a {
+    color: var(--naranja-texto);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .priv a:hover {
+    color: var(--negro);
+  }
+</style>
